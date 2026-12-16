@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BLIND BET — Pawn & Appraisal</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body data-theme="vintage">
+  <div class="app-shell">
+    <!-- Верхняя панель (появляется после входа в лавку) -->
+    <header class="topbar hidden" id="topbar">
+      <div class="topbar-group">
+        <span class="badge" id="day-badge">Смена 1</span>
+        <span class="badge time-badge" id="time-badge">⏱ 06:00</span>
+      </div>
+      <div class="topbar-group">
+        <span class="wallet" id="wallet-display">300 YRG</span>
+        <button class="icon-btn" id="theme-toggle-btn" title="Switch style">◐</button>
+        <button class="icon-btn lang-btn" id="lang-toggle-btn">EN</button>
+      </div>
+    </header>
+
+    <!-- ЭКРАН 1: Вход (одна кнопка) -->
+    <main class="screen active" id="screen-landing">
+      <div class="landing-top">
+        <button class="icon-btn lang-btn" id="landing-lang-btn">EN</button>
+      </div>
+      <div class="landing-center">
+        <div class="logo-mark">Ɏ</div>
+        <h1 class="game-title">BLIND BET</h1>
+        <p class="game-subtitle" data-i18n="landingSubtitle">Оцени вещь. Поймай блеф. Рискни вслепую.</p>
+        <button class="primary-cta" id="open-shop-btn" data-i18n="openShop">Открыть лавку</button>
+      </div>
+      <div class="landing-footer" data-i18n="currencyNote">Расчётная единица: Yurg (YRG)</div>
+    </main>
+
+    <!-- ЭКРАН 2: Выбор дизайна лавки -->
+    <section class="screen" id="screen-theme">
+      <div class="section-head">
+        <h2 data-i18n="chooseStyleTitle">Выберите облик вашей лавки</h2>
+        <p data-i18n="chooseStyleDesc">Влияет только на атмосферу, интерьер и вид приборов.</p>
+      </div>
+      <div class="theme-cards">
+        <button class="theme-card vintage-preview" data-select-theme="vintage">
+          <div class="preview-icon">🕯️</div>
+          <h3 data-i18n="vintageTitle">Раритетная лавка</h3>
+          <p data-i18n="vintageDesc">Зелёная лампа, старое дерево, латунные весы, лупа и чернильная печать.</p>
+          <span class="select-pill" data-i18n="enterShop">Войти за прилавок →</span>
+        </button>
+
+        <button class="theme-card futuristic-preview" data-select-theme="futuristic">
+          <div class="preview-icon">💠</div>
+          <h3 data-i18n="futuristicTitle">Футуристический терминал</h3>
+          <p data-i18n="futuristicDesc">Неоновый контур, хром, оптический сканер, гравиметр и спектр-анализ.</p>
+          <span class="select-pill" data-i18n="enterShop">Войти за прилавок →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 3: Прилавок (клиент и торг) -->
+    <section class="screen" id="screen-counter">
+      <div class="client-card">
+        <div class="client-header">
+          <div class="client-avatar" id="client-avatar">🕵️</div>
+          <div class="client-meta">
+            <div class="client-name" id="client-name">Клиент</div>
+            <div class="client-tell" id="client-tell">Поведение: Спокоен</div>
+          </div>
+          <div class="pulse-box">
+            <span class="pulse-label" data-i18n="pulseLabel">Пульс</span>
+            <span class="pulse-val" id="client-pulse">74</span>
+          </div>
+        </div>
+        <blockquote class="client-pitch" id="client-pitch">«...»</blockquote>
+      </div>
+
+      <div class="item-showcase">
+        <div class="item-visual" id="item-emoji">🧭</div>
+        <div class="item-info">
+          <div class="item-title" id="item-name">Предмет</div>
+          <div class="item-claim" id="item-claim">Заявлено: —</div>
+          <div class="clues-list" id="counter-clues"></div>
+        </div>
+      </div>
+
+      <div class="price-bar">
+        <div>
+          <span class="muted" data-i18n="askPriceLabel">Цена клиента:</span>
+          <strong class="price-num" id="ask-price">200 YRG</strong>
+        </div>
+        <div>
+          <span class="muted" data-i18n="ourOfferLabel">Ваше предложение:</span>
+          <strong class="price-num accent" id="offer-price">140 YRG</strong>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button class="btn secondary" id="btn-inspect" data-i18n="btnInspect">🔍 Осмотреть предмет</button>
+        <button class="btn blind-btn" id="btn-blind-bet" data-i18n="btnBlindBet">🎲 Blind Bet (вслепую)</button>
+        <button class="btn" id="btn-haggle" data-i18n="btnHaggle">💬 Сбить цену</button>
+        <button class="btn danger hidden" id="btn-accuse" data-i18n="btnAccuse">⚠️ Уличить в подделке</button>
+        <button class="btn success" id="btn-buy" data-i18n="btnBuy">✅ Выкупить</button>
+        <button class="btn ghost" id="btn-refuse" data-i18n="btnRefuse">✖ Отказать</button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН 4: Стол проверки (инструменты) -->
+    <section class="screen" id="screen-inspect">
+      <div class="inspect-header">
+        <h3 id="inspect-item-title">Осмотр</h3>
+        <span class="muted" id="inspect-time-hint">-45 мин за прибор</span>
+      </div>
+
+      <div class="inspect-stage" id="inspect-stage">
+        <div class="stage-item" id="stage-emoji">🧭</div>
+        <div class="scan-overlay" id="scan-overlay"></div>
+      </div>
+
+      <div class="tools-row">
+        <button class="tool-btn" data-tool="loupe" id="tool-loupe">🔍 Лупа</button>
+        <button class="tool-btn" data-tool="scale" id="tool-scale">⚖️ Весы</button>
+        <button class="tool-btn" data-tool="uv" id="tool-uv">🟣 УФ-лампа</button>
+      </div>
+
+      <div class="log-pad">
+        <div class="log-title" data-i18n="logTitle">Протокол проверки:</div>
+        <ul class="log-list" id="inspect-log"></ul>
+      </div>
+
+      <button class="btn primary-wide" id="btn-back-counter" data-i18n="btnBackCounter">← Вернуться к торгу</button>
+    </section>
+
+    <!-- ЭКРАН 5: Вечерний итог дня -->
+    <section class="screen" id="screen-summary">
+      <div class="ledger-box">
+        <h2 data-i18n="summaryTitle">Итоги ночной смены</h2>
+        <div class="summary-stats" id="summary-stats"></div>
+        <div class="summary-deals" id="summary-deals"></div>
+        <button class="primary-cta" id="btn-next-day" data-i18n="btnNextDay">Следующая смена →</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./locales/i18n.js"></script>
+  <script src="./data/cases.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
