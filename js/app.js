@@ -246,6 +246,26 @@
     applyThemeAndLang();
   });
 
+  document.getElementById("fullscreen-btn").addEventListener("click", () => {
+    SoundFX.click();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.log(`Ошибка входа в полноэкранный режим: ${err.message}`);
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    const btn = document.getElementById("fullscreen-btn");
+    if (document.fullscreenElement) {
+      btn.textContent = "❐";
+    } else {
+      btn.textContent = "⛶";
+    }
+  });
+
   document.getElementById("btn-inspect").addEventListener("click", () => {
     SoundFX.click();
     renderInspect();

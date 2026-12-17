@@ -1,7 +1,8 @@
 :root {
   --bg-outer: #0d0f12;
-  --bg-panel: #1c1915;
-  --bg-card: #26211b;
+  --bg-panel: rgba(28, 25, 21, 0.9);
+  --bg-card: rgba(38, 33, 27, 0.85);
+  --bg-blur: blur(8px);
   --border: #4a3d2f;
   --text-main: #f2eadc;
   --text-muted: #a69882;
@@ -12,12 +13,14 @@
   --font-main: "Georgia", "Times New Roman", serif;
   --font-mono: "Courier New", monospace;
   --radius: 12px;
+  --bg-image: url("../media/img/bg-vintage.jpg");
 }
 
 body[data-theme="futuristic"] {
   --bg-outer: #050911;
-  --bg-panel: #0b1322;
-  --bg-card: #111d33;
+  --bg-panel: rgba(11, 19, 34, 0.9);
+  --bg-card: rgba(17, 29, 51, 0.85);
+  --bg-blur: blur(8px);
   --border: #1e4268;
   --text-main: #e6f4ff;
   --text-muted: #7fa6c9;
@@ -28,6 +31,7 @@ body[data-theme="futuristic"] {
   --font-main: "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Consolas", "Courier New", monospace;
   --radius: 6px;
+  --bg-image: url("../media/img/bg-futuristic.jpg");
 }
 
 * {
@@ -39,26 +43,42 @@ body[data-theme="futuristic"] {
 
 body {
   background: var(--bg-outer);
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--text-main);
   font-family: var(--font-main);
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  overflow-x: hidden;
+  transition: background-image 0.5s ease-in-out;
+}
+
+/* Размытие для экранов меню и итогов, но прозрачность для прилавка */
+body:not(:has(#screen-counter.active)) {
+  backdrop-filter: var(--bg-blur);
+  -webkit-backdrop-filter: var(--bg-blur);
 }
 
 .app-shell {
   width: 100%;
-  max-width: 460px;
   min-height: 100dvh;
-  background: var(--bg-panel);
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
   padding: 14px;
   position: relative;
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition: background 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    padding: 20px 40px;
+  }
 }
 
 .hidden {
@@ -75,18 +95,23 @@ body {
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  z-index: 10;
 }
 
 .topbar-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .badge, .wallet {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  padding: 4px 8px;
+  padding: 5px 10px;
   border-radius: var(--radius);
 }
 
@@ -100,10 +125,15 @@ body {
   color: var(--text-main);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 5px 9px;
+  padding: 6px 10px;
   cursor: pointer;
   font-family: var(--font-mono);
   font-weight: bold;
+  transition: background 0.2s;
+}
+
+.icon-btn:hover {
+  background: var(--border);
 }
 
 /* Screens */
@@ -111,7 +141,7 @@ body {
   display: none;
   flex-direction: column;
   flex: 1;
-  gap: 12px;
+  gap: 14px;
   animation: fadeIn 0.25s ease;
 }
 
@@ -124,159 +154,120 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Landing */
+/* Landing & Theme Selection */
+#screen-landing, #screen-theme {
+  max-width: 500px;
+  margin: auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
 #screen-landing {
-  justify-content: space-between;
   text-align: center;
-}
-
-.landing-top {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.landing-center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  gap: 20px;
 }
 
 .logo-mark {
-  width: 68px;
-  height: 68px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
   border: 2px solid var(--gold);
   display: grid;
   place-items: center;
-  font-size: 2rem;
+  font-size: 2.2rem;
   color: var(--gold);
   box-shadow: 0 0 24px var(--accent-glow);
+  margin-bottom: 10px;
 }
 
 .game-title {
-  font-size: 2.2rem;
+  font-size: 2.5rem;
   letter-spacing: 0.14em;
 }
 
 .game-subtitle {
   color: var(--text-muted);
-  max-width: 290px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .primary-cta {
-  margin-top: 10px;
   background: var(--accent);
   color: #fff;
   border: none;
-  padding: 15px 30px;
-  font-size: 1.1rem;
+  padding: 16px 36px;
+  font-size: 1.15rem;
   font-weight: bold;
-  font-family: var(--font-main);
   border-radius: var(--radius);
   cursor: pointer;
   box-shadow: 0 6px 20px var(--accent-glow);
-  transition: transform 0.12s ease;
+  transition: transform 0.1s;
 }
 
 .primary-cta:active {
   transform: scale(0.97);
 }
 
-.landing-footer {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-/* Theme selection */
-.section-head h2 {
-  font-size: 1.3rem;
-  margin-bottom: 4px;
-}
-
-.section-head p {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
 .theme-cards {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 6px;
 }
 
 .theme-card {
   text-align: left;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: transform 0.15s ease;
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.theme-card:active {
-  transform: scale(0.98);
 }
 
 .vintage-preview {
   background: linear-gradient(145deg, #241d15, #18130e);
   border: 1px solid #6b5335;
   color: #f4ead8;
-  font-family: "Georgia", serif;
 }
 
 .futuristic-preview {
   background: linear-gradient(145deg, #0d1d36, #07101f);
   border: 1px solid #18c5b8;
   color: #e6f4ff;
-  font-family: "Segoe UI", sans-serif;
 }
 
-.preview-icon {
-  font-size: 1.8rem;
+/* КАРТА ПРИЛАВКА (ИГРОВОЙ ЭКРАН) */
+.game-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
 }
 
-.theme-card p {
-  font-size: 0.86rem;
-  opacity: 0.82;
-  line-height: 1.35;
-}
-
-.select-pill {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: bold;
-  margin-top: 4px;
-  color: var(--gold);
-}
-
-/* Counter */
 .client-card, .item-showcase, .price-bar, .log-pad, .ledger-box {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px;
+  padding: 14px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .client-header {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 8px;
 }
 
 .client-avatar {
   font-size: 2rem;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
-  background: var(--bg-panel);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--border);
   border-radius: 50%;
 }
@@ -312,32 +303,50 @@ body {
 
 .client-pitch {
   font-size: 0.92rem;
-  line-height: 1.4;
+  line-height: 1.45;
   border-left: 2px solid var(--accent);
   padding-left: 10px;
+  margin-top: 8px;
+}
+
+/* Центральный стол (где появляются предметы) */
+.center-table-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 180px;
+  position: relative;
 }
 
 .item-showcase {
+  max-width: 380px;
+  width: 100%;
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 .item-visual {
-  font-size: 2.8rem;
-  width: 68px;
-  height: 68px;
+  font-size: 3rem;
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
-  background: var(--bg-panel);
+  background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  flex-shrink: 0;
 }
 
 .item-title {
   font-weight: bold;
-  margin-bottom: 3px;
 }
 
 .item-claim {
@@ -357,7 +366,7 @@ body {
   font-size: 0.72rem;
   padding: 2px 6px;
   border-radius: 4px;
-  background: var(--bg-panel);
+  background: rgba(0, 0, 0, 0.3);
   border: 1px solid var(--border);
 }
 
@@ -373,9 +382,13 @@ body {
   font-size: 0.86rem;
 }
 
+.price-row {
+  display: flex;
+  flex-direction: column;
+}
+
 .price-num {
-  display: block;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   margin-top: 2px;
 }
 
@@ -383,17 +396,20 @@ body {
   color: var(--gold);
 }
 
-.muted {
-  color: var(--text-muted);
-  font-size: 0.8rem;
+/* Нижняя панель торгов */
+.bottom-controls {
+  margin-top: auto;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
-/* Buttons */
 .action-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  margin-top: auto;
 }
 
 .btn {
@@ -401,11 +417,16 @@ body {
   color: var(--text-main);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 11px 10px;
+  padding: 12px;
   font-family: var(--font-main);
   font-size: 0.88rem;
   font-weight: bold;
   cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--border);
 }
 
 .btn:disabled {
@@ -439,15 +460,16 @@ body {
   border: none;
 }
 
-/* Inspect */
-.inspect-header {
+/* Осмотр (Стол проверки) */
+.inspect-layout {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
 }
 
 .inspect-stage {
-  height: 165px;
+  height: 200px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -459,7 +481,6 @@ body {
 
 .stage-item {
   font-size: 4.5rem;
-  transition: transform 0.25s ease;
 }
 
 .inspect-stage.uv-active {
@@ -470,6 +491,7 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+  margin-top: 10px;
 }
 
 .tool-btn {
@@ -492,13 +514,6 @@ body {
   flex: 1;
 }
 
-.log-title {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
 .log-list {
   list-style: none;
   display: flex;
@@ -512,25 +527,69 @@ body {
   font-weight: bold;
 }
 
-/* Summary */
+/* Вечерний итог */
+#screen-summary {
+  max-width: 500px;
+  margin: auto;
+}
+
 .ledger-box {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: auto 0;
+  gap: 14px;
 }
 
-.summary-stats {
-  font-family: var(--font-mono);
-  padding: 10px;
-  background: var(--bg-panel);
-  border-radius: var(--radius);
-  line-height: 1.6;
-}
+/* АДАПТИВНАЯ СЕТКА ДЛЯ ПК (ПО КРАЯМ ЭКРАНА) */
+@media (min-width: 1024px) {
+  /* Темы по бокам на ПК */
+  .theme-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
 
-.summary-deals {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.86rem;
+  /* Панели разнесены по краям, центр — чистый стол */
+  .game-layout {
+    display: grid;
+    grid-template-columns: 360px 1fr 340px;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  .client-side {
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .center-table-area {
+    grid-column: 2;
+    align-self: center;
+  }
+
+  .appraisal-side {
+    grid-column: 3;
+    align-self: start;
+  }
+
+  .bottom-controls {
+    margin-top: auto;
+    padding: 14px 24px;
+  }
+
+  .action-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+
+  .btn.danger {
+    grid-column: auto;
+  }
+
+  /* Осмотр на ПК — горизонтальное разделение */
+  .inspect-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+  }
 }
